@@ -171,6 +171,38 @@ footer li a:hover{color:var(--orange)}
 footer li .icon{color:var(--orange);font-size:1.4rem}
 .copy{margin-top:36px;padding-top:20px;border-top:1px solid #2c2c2c;font-size:.9rem;color:#888}
 
+/* Galerias, valores, vídeos */
+.gallery{display:grid;gap:14px;margin-top:34px}
+.gallery.g3{grid-template-columns:repeat(3,1fr)}
+.gallery.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.gallery.g3,.gallery.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.gallery.g3,.gallery.g4{grid-template-columns:1fr}}
+.shot{position:relative;display:block;width:100%;padding:0;border:0;background:#000;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;aspect-ratio:4/3}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.shot:hover img{transform:scale(1.04)}
+.shot figcaption,.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:.95rem;font-weight:600;text-align:left}
+.sub-h{font-size:1.5rem;margin:54px 0 0}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+@media(max-width:700px){.vids{grid-template-columns:1fr}}
+.vids video{width:100%;max-height:560px;background:#000;border-radius:var(--radius);display:block;object-fit:contain}
+.about-photo{width:100%;height:auto;border-radius:var(--radius);box-shadow:0 14px 36px rgba(0,0,0,.25);aspect-ratio:640/800;object-fit:cover}
+.prices{background:var(--soft)}
+.price-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+@media(max-width:800px){.price-grid{grid-template-columns:1fr}}
+.price-box{background:var(--black);color:#fff;border-radius:var(--radius);padding:28px 24px}
+.price-box h3{font-size:1.4rem;color:var(--orange);margin-bottom:2px}
+.price-box .for{color:#cfcfcf;font-size:.95rem;margin-bottom:18px}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-top:1px solid #2e2a26}
+.price-row span{font-weight:700;font-size:1.1rem}
+.price-row b{font-size:2rem;color:var(--orange);line-height:1}
+.price-row b small{display:block;font-size:.78rem;font-weight:600;color:#cfcfcf;text-align:right;margin-top:4px}
+.price-note{margin-top:22px;color:var(--muted);max-width:62ch}
+.price-cta{margin-top:24px}
+.lb{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh;overflow:visible}
+.lb::backdrop{background:rgba(0,0,0,.88)}
+.lb img{max-width:96vw;max-height:88vh;border-radius:10px;display:block;margin:0 auto}
+.lb button{position:absolute;top:-4px;right:-4px;width:48px;height:48px;border-radius:50%;border:0;background:var(--orange);color:#111;cursor:pointer;display:grid;place-items:center;font-size:24px}
+
 /* Assistente */
 #as-launch{position:fixed;right:18px;bottom:18px;z-index:70;width:68px;height:68px;border-radius:50%;border:3px solid var(--orange);padding:0;background:var(--black);cursor:pointer;box-shadow:0 10px 28px rgba(247,147,30,.45);transition:transform .2s}
 #as-launch:hover{transform:scale(1.06)}
@@ -270,6 +302,7 @@ footer li .icon{color:var(--orange);font-size:1.4rem}
         <li><a href="#inicio">Início</a></li>
         <li><a href="#projeto">O Projeto</a></li>
         <li><a href="#como-funciona">Como funciona</a></li>
+        <li><a href="#valores">Valores</a></li>
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#alunos">Alunos</a></li>
         <li><a href="https://www.instagram.com/alexandre_pedrosapersonal" target="_blank" rel="noopener">Dicas e Treinos</a></li>
@@ -377,6 +410,11 @@ footer li .icon{color:var(--orange);font-size:1.4rem}
       <div class="card"><div class="ico"><svg class="icon"><use href="#i-dumbbell"/></svg></div><h3>Na academia</h3><p>Com orientação e correção do início ao fim.</p></div>
       <div class="card"><div class="ico"><svg class="icon"><use href="#i-tree"/></svg></div><h3>No parque</h3><p>Treino ao ar livre, com o mesmo cuidado.</p></div>
     </div>
+    <div class="gallery g3">
+      <button class="shot" type="button" data-zoom><img src="img/condo-1.jpg" alt="Academia de condomínio com aparelhos e esteiras" loading="lazy"><span class="cap">Academia de condomínio</span></button>
+      <button class="shot" type="button" data-zoom><img src="img/condo-2.jpg" alt="Academia de condomínio com bikes e estação de musculação" loading="lazy"><span class="cap">Treino sem sair do prédio</span></button>
+      <button class="shot" type="button" data-zoom><img src="img/condo-3.jpg" alt="Sala de ginástica de condomínio" loading="lazy"><span class="cap">Estrutura completa perto de você</span></button>
+    </div>
     <div class="plans">
       <span class="chip"><svg class="icon"><use href="#i-users"/></svg>Aulas individuais, em dupla ou em grupo</span>
       <span class="chip"><svg class="icon"><use href="#i-calendar"/></svg>Planos mensais e trimestrais</span>
@@ -385,11 +423,37 @@ footer li .icon{color:var(--orange);font-size:1.4rem}
   </div>
 </section>
 
+<!-- VALORES -->
+<section class="prices" id="valores">
+  <div class="wrap">
+    <span class="eyebrow">Valores</span>
+    <h2>Invista em você</h2>
+    <p class="lead">Quanto mais vezes por semana, menor o valor de cada aula.</p>
+    <div class="price-grid">
+      <div class="price-box">
+        <h3>Aulas individuais</h3>
+        <p class="for">Atenção total do Alexandre em cada treino.</p>
+        <div class="price-row"><span>1x por semana</span><b>R$ 150<small>por aula</small></b></div>
+        <div class="price-row"><span>2x por semana</span><b>R$ 130<small>por aula</small></b></div>
+        <div class="price-row"><span>3x por semana</span><b>R$ 110<small>por aula</small></b></div>
+      </div>
+      <div class="price-box">
+        <h3>Aulas em dupla</h3>
+        <p class="for">Treine com seu marido, esposa ou amigo.</p>
+        <div class="price-row"><span>1x por semana</span><b>R$ 100<small>por aula, cada aluno</small></b></div>
+        <div class="price-row"><span>2x por semana</span><b>R$ 85<small>por aula, cada aluno</small></b></div>
+        <div class="price-row"><span>3x por semana</span><b>R$ 75<small>por aula, cada aluno</small></b></div>
+      </div>
+    </div>
+    <p class="price-note">Aulas em grupo e planos mensais ou trimestrais: consulte as condições no WhatsApp.</p>
+    <div class="price-cta"><a class="btn" href="#" data-wa><svg class="icon"><use href="#i-whatsapp"/></svg>Consultar horários e planos</a></div>
+  </div>
+</section>
+
 <!-- SOBRE -->
 <section class="about" id="sobre">
   <div class="wrap about-grid">
-    <!-- Trocar por foto real do Alexandre -->
-    <div class="photo"><div><svg class="icon"><use href="#i-camera"/></svg>Foto real do Alexandre</div></div>
+    <img class="about-photo" src="img/alexandre-sobre.jpg" alt="Alexandre Pedrosa, personal trainer" width="640" height="800" loading="lazy">
     <div>
       <span class="eyebrow">Sobre</span>
       <h2>Prazer, Alexandre Pedrosa</h2>
@@ -415,11 +479,20 @@ footer li .icon{color:var(--orange);font-size:1.4rem}
   <div class="wrap">
     <span class="eyebrow">Alunos</span>
     <h2>Quem treina com o Alexandre</h2>
-    <!-- Substituir por prints/depoimentos reais com autorização. Sem eles, remover esta seção e o link "Alunos" do menu. -->
-    <div class="grid g3">
-      <div class="quote"><svg class="icon"><use href="#i-quote"/></svg><p>[Depoimento real 1]</p><cite>[Nome, idade]</cite></div>
-      <div class="quote"><svg class="icon"><use href="#i-quote"/></svg><p>[Depoimento real 2]</p><cite>[Nome, idade]</cite></div>
-      <div class="quote"><svg class="icon"><use href="#i-quote"/></svg><p>[Depoimento real 3]</p><cite>[Nome, idade]</cite></div>
+    <p class="lead">Treinos reais, em condomínios e academias, com acompanhamento do início ao fim.</p>
+    <div class="gallery g4">
+      <button class="shot" type="button" data-zoom><img src="img/aluno-1.jpg" alt="Aluno treinando com elástico" style="object-position:50% 28%" loading="lazy"></button>
+      <button class="shot" type="button" data-zoom><img src="img/aluno-2.jpg" alt="Aluna treinando puxada no aparelho" style="object-position:75% 35%" loading="lazy"></button>
+      <button class="shot" type="button" data-zoom><img src="img/aluno-3.jpg" alt="Aluna treinando pernas no aparelho" loading="lazy"></button>
+      <button class="shot" type="button" data-zoom><img src="img/aluno-4.jpg" alt="Aluna fazendo alongamento e mobilidade" loading="lazy"></button>
+      <button class="shot" type="button" data-zoom><img src="img/aluno-5.jpg" alt="Aluna treinando no cabo" loading="lazy"></button>
+      <button class="shot" type="button" data-zoom><img src="img/aluno-6.jpg" alt="Aluno treinando no cabo" loading="lazy"></button>
+      <button class="shot" type="button" data-zoom><img src="img/aluno-7.jpg" alt="Aluna treinando agachamento" loading="lazy"></button>
+    </div>
+    <h3 class="sub-h">Veja o treino na prática</h3>
+    <div class="vids">
+      <video controls playsinline preload="metadata" src="img/treino-1.mp4#t=0.1"></video>
+      <video controls playsinline preload="metadata" src="img/treino-2.mp4#t=0.1"></video>
     </div>
   </div>
 </section>
@@ -615,6 +688,17 @@ launch.onclick=open;tip.onclick=open;chat.querySelector(".as-x").onclick=close;
 form.onsubmit=function(e){e.preventDefault();var v=input.value;input.value="";answer(v)};
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 setTimeout(function(){if(!chat.classList.contains("open"))tip.style.display="block"},3500);
+})();
+</script>
+<dialog class="lb" id="lb" aria-label="Foto ampliada"><button type="button" aria-label="Fechar">&times;</button><img alt=""></dialog>
+<script>
+(function(){
+  var lb=document.getElementById("lb"),im=lb.querySelector("img");
+  document.querySelectorAll("[data-zoom]").forEach(function(b){
+    b.addEventListener("click",function(){var i=b.querySelector("img");im.src=i.src;im.alt=i.alt;lb.showModal()});
+  });
+  lb.querySelector("button").onclick=function(){lb.close()};
+  lb.addEventListener("click",function(e){if(e.target===lb)lb.close()});
 })();
 </script>
 </body>
