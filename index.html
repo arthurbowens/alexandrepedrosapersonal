@@ -171,9 +171,45 @@ footer li a:hover{color:var(--orange)}
 footer li .icon{color:var(--orange);font-size:1.4rem}
 .copy{margin-top:36px;padding-top:20px;border-top:1px solid #2c2c2c;font-size:.9rem;color:#888}
 
-/* Floating WhatsApp */
-.fab{position:fixed;right:18px;bottom:18px;z-index:40;width:64px;height:64px;border-radius:50%;background:var(--orange);color:#111;border:3px solid var(--black);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:34px;text-decoration:none}
-.fab:hover{transform:scale(1.07)}
+/* Assistente */
+#as-launch{position:fixed;right:18px;bottom:18px;z-index:70;width:68px;height:68px;border-radius:50%;border:3px solid var(--orange);padding:0;background:var(--black);cursor:pointer;box-shadow:0 10px 28px rgba(247,147,30,.45);transition:transform .2s}
+#as-launch:hover{transform:scale(1.06)}
+#as-launch img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+#as-launch .dot,#as-chat .dot{position:absolute;right:0;bottom:2px;width:16px;height:16px;border-radius:50%;background:#3ddc84;border:2px solid var(--black)}
+#as-launch.hide{display:none}
+#as-tip{position:fixed;right:96px;bottom:30px;z-index:70;background:#fff;color:#111;font-size:.95rem;font-weight:700;padding:12px 16px;border-radius:16px 16px 4px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:230px;display:none;cursor:pointer;line-height:1.35}
+#as-chat{position:fixed;right:18px;bottom:96px;z-index:80;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100vh - 120px));background:var(--black);border:1px solid #3a342d;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden;color:#fff;font-size:16px}
+#as-chat.open{display:flex}
+.as-h{background:linear-gradient(135deg,#F7931E,#C76A00);color:#111;padding:14px 16px;display:flex;gap:12px;align-items:center}
+.as-av{position:relative;width:48px;height:48px;flex:none}
+.as-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.as-h b{display:block;font-size:1.02rem}.as-h small{font-size:.8rem;font-weight:600}
+.as-x{margin-left:auto;background:none;border:0;color:#111;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}.as-x svg{width:24px;height:24px}
+.as-prog{height:4px;background:#2a2622}#as-bar{height:100%;width:0;background:var(--orange);transition:width .4s}
+.as-b{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.as-m{max-width:88%;padding:11px 15px;border-radius:16px;font-size:1rem;line-height:1.5;white-space:pre-line}
+.as-m.bot{background:#1f1c19;border:1px solid #2e2a26;border-bottom-left-radius:4px;align-self:flex-start}
+.as-m.me{background:var(--orange);color:#111;font-weight:600;border-bottom-right-radius:4px;align-self:flex-end}
+.as-m.typing{display:flex;gap:4px;padding:15px}
+.as-m.typing i{width:7px;height:7px;border-radius:50%;background:#999;animation:asb 1s infinite}
+.as-m.typing i:nth-child(2){animation-delay:.15s}.as-m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes asb{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.as-q{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+.as-q button,.as-wa{font:inherit;font-size:.95rem;font-weight:700;color:var(--orange);background:transparent;border:2px solid var(--orange);border-radius:999px;padding:11px 16px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.as-q button:hover{background:var(--orange);color:#111}
+.as-wa{background:var(--orange);color:#111;align-self:stretch;justify-content:center}
+.as-wa:hover{background:#fff}
+.as-f{display:flex;gap:8px;padding:12px;border-top:1px solid #2e2a26;background:#141211}
+.as-f input{flex:1;min-width:0;background:#1f1c19;border:1px solid #3a342d;border-radius:999px;padding:12px 18px;color:#fff;font:inherit;font-size:1rem;outline:none}
+.as-f input:focus{border-color:var(--orange)}
+.as-f button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--orange);color:#111;cursor:pointer;display:grid;place-items:center}
+.as-f button svg{width:22px;height:22px}
+.as-card{align-self:stretch;background:#1f1c19;border:1px solid var(--orange);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.as-card h4{font-size:1.1rem;color:var(--orange)}
+.as-r b{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:2px}
+.as-r span{font-size:.95rem;color:#eee;line-height:1.5}
+.as-note{font-size:.8rem;color:#a9a39a;border-top:1px solid #2e2a26;padding-top:10px}
+@media(max-width:600px){#as-chat{right:8px;left:8px;width:auto;bottom:8px;height:calc(100vh - 16px);height:calc(100dvh - 16px)}#as-tip{right:92px;max-width:190px}}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -215,6 +251,7 @@ footer li .icon{color:var(--orange);font-size:1.4rem}
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
     <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5H3v8h4c0 3-2 4-4 4zM14 21c3 0 7-1 7-8V5h-7v8h4c0 3-2 4-4 4z"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
   </defs>
 </svg>
@@ -429,7 +466,21 @@ footer li .icon{color:var(--orange);font-size:1.4rem}
   <div class="wrap"><p class="copy">© <span id="yr"></span> Ale Pedrosa Personal Trainer. Todos os direitos reservados.</p></div>
 </footer>
 
-<a class="fab" href="#" data-wa aria-label="Chamar no WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+<div id="as-tip">Quer descobrir por onde começar? Leva 1 minuto.</div>
+<button id="as-launch" aria-label="Abrir chat com o assistente do Alexandre"><img src="img/avatar.jpg" alt="Alexandre Pedrosa" width="64" height="64"><span class="dot"></span></button>
+<div id="as-chat" role="dialog" aria-label="Assistente do Alexandre Pedrosa">
+  <div class="as-h">
+    <div class="as-av"><img src="img/avatar.jpg" alt="Alexandre Pedrosa" width="48" height="48"><span class="dot"></span></div>
+    <div><b>Assistente do Alexandre</b><small>Online agora · diagnóstico em 1 minuto</small></div>
+    <button class="as-x" aria-label="Fechar chat"><svg class="icon"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="as-prog"><div id="as-bar"></div></div>
+  <div class="as-b" id="as-body" aria-live="polite"></div>
+  <form class="as-f" id="as-form" autocomplete="off" style="display:none">
+    <input id="as-in" type="text" placeholder="Digite seu nome..." aria-label="Digite sua resposta" maxlength="40">
+    <button type="submit" aria-label="Enviar"><svg class="icon"><use href="#i-send"/></svg></button>
+  </form>
+</div>
 
 <script>
   const WA = "https://wa.me/5511943791967?text=Ol%C3%A1%2C%20Alexandre!%20Vi%20seu%20site%20e%20quero%20saber%20mais%20sobre%20o%20Projeto%2050%2B%20Ativo.";
@@ -447,6 +498,124 @@ footer li .icon{color:var(--orange);font-size:1.4rem}
   menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
   document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
   window.matchMedia("(min-width:901px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
+</script>
+<script>
+(function(){
+var WA="https://wa.me/5511943791967?text=";
+var chat=document.getElementById("as-chat"),launch=document.getElementById("as-launch"),tip=document.getElementById("as-tip"),
+    body=document.getElementById("as-body"),form=document.getElementById("as-form"),input=document.getElementById("as-in"),bar=document.getElementById("as-bar");
+var STEPS=[
+ {id:"nome",q:"Pra começar, qual é o seu nome?",text:true},
+ {id:"idade",q:"Prazer, {nome}! Qual a sua faixa de idade?",o:["Menos de 50","50 a 59","60 a 69","70 ou mais"]},
+ {id:"objetivo",q:"O que você mais quer melhorar hoje?",o:["Mais força","Mais mobilidade","Mais equilíbrio e segurança","Mais disposição","Voltar a treinar"]},
+ {id:"exp",q:"Como está a sua relação com o treino?",o:["Nunca treinei","Parei há muito tempo","Já tentei academia e me perdi","Treino regularmente"]},
+ {id:"dificuldade",q:"O que mais pesa pra você hoje?",o:["Receio de me machucar","Falta de orientação","Corpo travado","Falta de motivação"]},
+ {id:"saude",q:"Você tem alguma dor, lesão ou condição de saúde que precisa de cuidado?",o:["Não tenho","Dor ou lesão","Condição de saúde","Cirurgia recente"]},
+ {id:"freq",q:"Quantas vezes por semana você consegue treinar?",o:["2 vezes","3 vezes","4 vezes ou mais","Não sei ainda"]},
+ {id:"local",q:"Onde você prefere treinar?",o:["No meu condomínio","Na academia","No parque","Ainda não sei"]}
+];
+var A={},cur=0,busy=false,started=false;
+function el(t,c,x){var d=document.createElement(t);if(c)d.className=c;if(x!=null)d.textContent=x;return d}
+function toBottom(){body.scrollTop=body.scrollHeight}
+function add(text,who){var d=el("div","as-m "+who,text);body.appendChild(d);toBottom();return d}
+function typing(cb,ms){busy=true;var t=el("div","as-m bot typing");for(var i=0;i<3;i++)t.appendChild(document.createElement("i"));body.appendChild(t);toBottom();setTimeout(function(){t.remove();busy=false;cb()},ms||700)}
+function clearChips(){body.querySelectorAll(".as-q").forEach(function(x){x.remove()})}
+function progress(){bar.style.width=Math.min(100,Math.round(cur/STEPS.length*100))+"%"}
+function ask(){
+  progress();
+  if(cur>=STEPS.length)return finish();
+  var st=STEPS[cur];
+  typing(function(){
+    add(st.q.replace("{nome}",A.nome||""),"bot");
+    if(st.text){form.style.display="flex";input.focus()}
+    else{
+      form.style.display="none";
+      var w=el("div","as-q");
+      st.o.forEach(function(o){var b=el("button",null,o);b.type="button";b.onclick=function(){answer(o)};w.appendChild(b)});
+      body.appendChild(w);toBottom();
+    }
+  },cur===0?500:650);
+}
+function answer(v){
+  if(busy)return;
+  v=String(v).trim();if(!v)return;
+  var st=STEPS[cur];
+  if(st.id==="nome"){v=v.replace(/[<>]/g,"").slice(0,40);v=v.charAt(0).toUpperCase()+v.slice(1)}
+  clearChips();A[st.id]=v;add(v,"me");form.style.display="none";cur++;ask();
+}
+function plan(){
+  var foco={
+   "Mais força":"Treino de força progressivo, com carga adequada ao seu nível e técnica correta.",
+   "Mais mobilidade":"Mobilidade articular e estabilidade primeiro, depois a força, para você se mover com mais conforto.",
+   "Mais equilíbrio e segurança":"Equilíbrio, estabilidade e força de pernas e core, para mais firmeza no dia a dia.",
+   "Mais disposição":"Treino de força e condicionamento em ritmo confortável, com evolução gradual.",
+   "Voltar a treinar":"Retomada gradual: começa leve e progride conforme o seu corpo responde."
+  }[A.objetivo];
+  var freq=(A.exp==="Nunca treinei"||A.exp==="Parei há muito tempo")
+    ?"Começar com 2 a 3 vezes por semana, com progressão gradual, sem pular etapas."
+    :A.exp==="Treino regularmente"
+    ?"3 vezes por semana, com avaliação periódica para manter a evolução."
+    :"2 a 3 vezes por semana, com o treino acompanhado de perto para você não se sentir perdido.";
+  if(A.freq==="2 vezes")freq+=" Você indicou 2 vezes: dá para começar assim.";
+  var apoio={
+   "Receio de me machucar":"Primeiro o movimento bem feito, depois a carga, com correção durante todo o treino.",
+   "Falta de orientação":"Treino montado para você e acompanhado do início ao fim, sem ficha pronta.",
+   "Corpo travado":"Mobilidade articular e aquecimento dinâmico em todos os treinos.",
+   "Falta de motivação":"Metas curtas e acompanhamento próximo, para você perceber a evolução cedo."
+  }[A.dificuldade];
+  var aten=[];
+  if(A.saude==="Dor ou lesão")aten.push("Dor ou lesão: conte tudo na avaliação para o treino ser adaptado. Se a dor é persistente, fale antes com seu médico.");
+  if(A.saude==="Condição de saúde")aten.push("Condição de saúde: converse com seu médico antes de começar e leve a orientação para a avaliação.");
+  if(A.saude==="Cirurgia recente")aten.push("Cirurgia recente: é preciso liberação médica antes de começar.");
+  if(A.idade==="70 ou mais"||A.idade==="60 a 69")aten.push("Nessa fase, o treino de força e o equilíbrio ajudam a manter a autonomia.");
+  if(!aten.length)aten.push("Nenhum ponto de atenção informado. A avaliação inicial confirma o seu ponto de partida.");
+  var loc={"No meu condomínio":"No seu condomínio, sem trânsito e com o mesmo cuidado de sempre.","Na academia":"Na academia, com orientação e correção do início ao fim.","No parque":"No parque, ao ar livre e com o mesmo cuidado.","Ainda não sei":"O Alexandre atende no condomínio, na academia ou no parque. Vocês definem na conversa."}[A.local];
+  return {foco:foco,freq:freq,apoio:apoio,aten:aten,local:loc};
+}
+function summary(){
+  return "Olá, Alexandre! Fiz o diagnóstico no seu site.\n\nNome: "+A.nome+"\nIdade: "+A.idade+"\nObjetivo: "+A.objetivo+"\nRelação com treino: "+A.exp+"\nO que mais pesa: "+A.dificuldade+"\nSaúde/limitações: "+A.saude+"\nDisponibilidade: "+A.freq+"\nLocal preferido: "+A.local+"\n\nQuero saber mais sobre o Projeto 50+ Ativo.";
+}
+function card(P){
+  var c=el("div","as-card");
+  c.appendChild(el("h4",null,"Seu diagnóstico inicial, "+A.nome));
+  function row(t,x){var r=el("div","as-r");r.appendChild(el("b",null,t));r.appendChild(el("span",null,x));c.appendChild(r)}
+  row("Foco recomendado",P.foco);row("Frequência",P.freq);row("Como vamos te apoiar",P.apoio);row("Onde treinar",P.local);row("Pontos de atenção",P.aten.join(" "));
+  c.appendChild(el("p","as-note","Orientação inicial com base nas suas respostas. Não substitui a avaliação física do Alexandre, que confirma tudo no primeiro contato."));
+  body.appendChild(c);toBottom();
+}
+function finish(){
+  progress();
+  typing(function(){
+    add("Pronto, "+A.nome+"! Analisei suas respostas e montei o seu diagnóstico inicial:","bot");
+    card(plan());
+    setTimeout(function(){
+      add("Quer que o Alexandre avalie o seu caso? Ao tocar no botão, o resumo vai pronto na conversa do WhatsApp.","bot");
+      var a=el("a","as-wa");
+      var NS="http://www.w3.org/2000/svg";
+      var ic=document.createElementNS(NS,"svg");ic.setAttribute("class","icon");ic.setAttribute("width","22");ic.setAttribute("height","22");
+      var u=document.createElementNS(NS,"use");u.setAttribute("href","#i-whatsapp");ic.appendChild(u);
+      a.appendChild(ic);a.appendChild(document.createTextNode("Enviar para o Alexandre no WhatsApp"));
+      a.href=WA+encodeURIComponent(summary());a.target="_blank";a.rel="noopener";
+      body.appendChild(a);
+      var w=el("div","as-q");var rs=el("button",null,"Refazer diagnóstico");rs.type="button";rs.onclick=restart;w.appendChild(rs);body.appendChild(w);toBottom();
+    },500);
+  },1400);
+}
+function restart(){body.textContent="";A={};cur=0;progress();ask()}
+function open(){
+  chat.classList.add("open");launch.classList.add("hide");tip.style.display="none";
+  if(!started){started=true;busy=true;setTimeout(function(){busy=false;
+    add("Oi! Eu sou o assistente do Alexandre Pedrosa, personal trainer especialista em treino para quem tem mais de 50 anos.","bot");
+    typing(function(){add("Vou fazer algumas perguntas rápidas (cerca de 1 minuto) para montar um diagnóstico inicial do seu treino.","bot");cur=0;ask()},900);
+  },350)}
+  else if(form.style.display==="flex")setTimeout(function(){input.focus()},50);
+}
+function close(){chat.classList.remove("open");launch.classList.remove("hide")}
+launch.onclick=open;tip.onclick=open;chat.querySelector(".as-x").onclick=close;
+form.onsubmit=function(e){e.preventDefault();var v=input.value;input.value="";answer(v)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+setTimeout(function(){if(!chat.classList.contains("open"))tip.style.display="block"},3500);
+})();
 </script>
 </body>
 </html>
