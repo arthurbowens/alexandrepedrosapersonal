@@ -180,6 +180,8 @@ footer li .icon{color:var(--orange);font-size:1.4rem}
 .shot{position:relative;display:block;width:100%;padding:0;border:0;background:#000;border-radius:var(--radius);overflow:hidden;cursor:zoom-in;aspect-ratio:4/3}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
 .shot:hover img{transform:scale(1.04)}
+.gallery .wide{grid-column:span 2;aspect-ratio:auto;height:100%}
+@media(max-width:520px){.gallery .wide{grid-column:span 1;aspect-ratio:4/3;height:auto}}
 .shot figcaption,.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:.95rem;font-weight:600;text-align:left}
 .sub-h{font-size:1.5rem;margin:54px 0 0}
 .vids{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
@@ -410,10 +412,14 @@ footer li .icon{color:var(--orange);font-size:1.4rem}
       <div class="card"><div class="ico"><svg class="icon"><use href="#i-dumbbell"/></svg></div><h3>Na academia</h3><p>Com orientação e correção do início ao fim.</p></div>
       <div class="card"><div class="ico"><svg class="icon"><use href="#i-tree"/></svg></div><h3>No parque</h3><p>Treino ao ar livre, com o mesmo cuidado.</p></div>
     </div>
-    <div class="gallery g3">
-      <button class="shot" type="button" data-zoom><img src="img/condo-1.jpg" alt="Academia de condomínio com aparelhos e esteiras" loading="lazy"><span class="cap">Academia de condomínio</span></button>
-      <button class="shot" type="button" data-zoom><img src="img/condo-2.jpg" alt="Academia de condomínio com bikes e estação de musculação" loading="lazy"><span class="cap">Treino sem sair do prédio</span></button>
-      <button class="shot" type="button" data-zoom><img src="img/condo-3.jpg" alt="Sala de ginástica de condomínio" loading="lazy"><span class="cap">Estrutura completa perto de você</span></button>
+    <div class="gallery g4">
+      <button class="shot wide" type="button" data-zoom><img src="img/condo-6.jpg" alt="Academia de condomínio com aparelhos e bolas" loading="lazy"><span class="cap">Academia de condomínio</span></button>
+      <button class="shot" type="button" data-zoom><img src="img/condo-1.jpg" alt="Academia de condomínio com aparelhos e esteiras" loading="lazy"><span class="cap">Treino sem trânsito</span></button>
+      <button class="shot" type="button" data-zoom><img src="img/condo-2.jpg" alt="Academia de condomínio com bikes e estação de musculação" loading="lazy"><span class="cap">Aparelhos e bikes</span></button>
+      <button class="shot" type="button" data-zoom><img src="img/condo-3.jpg" alt="Sala de ginástica de condomínio" loading="lazy"><span class="cap">Estrutura perto de você</span></button>
+      <button class="shot" type="button" data-zoom><img src="img/condo-5.jpg" alt="Academia de condomínio com painéis de exercícios" loading="lazy"><span class="cap">Orientação em cada exercício</span></button>
+      <button class="shot" type="button" data-zoom><img src="img/condo-7.jpg" alt="Academia de condomínio com vista para o jardim" loading="lazy"><span class="cap">Espaço amplo e iluminado</span></button>
+      <button class="shot" type="button" data-zoom><img src="img/condo-4.jpg" alt="Anilhas, halteres e bolas em área externa" loading="lazy"><span class="cap">Treino ao ar livre</span></button>
     </div>
     <div class="plans">
       <span class="chip"><svg class="icon"><use href="#i-users"/></svg>Aulas individuais, em dupla ou em grupo</span>
