@@ -183,6 +183,12 @@ footer li .icon{color:var(--orange);font-size:1.4rem}
 .gallery .wide{grid-column:span 2;aspect-ratio:auto;height:100%}
 @media(max-width:520px){.gallery .wide{grid-column:span 1;aspect-ratio:4/3;height:auto}}
 .shot figcaption,.shot .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.8));color:#fff;font-size:.95rem;font-weight:600;text-align:left}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+@media(max-width:800px){.tgrid{grid-template-columns:1fr}}
+.tcard{background:#fff;border:2px solid var(--line);border-left:6px solid var(--orange);border-radius:var(--radius);padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+.tcard .icon{color:var(--orange-t);font-size:34px}
+.tcard blockquote{font-size:1.1rem;line-height:1.6;color:var(--ink)}
+.tcard cite{font-style:normal;font-weight:800;color:var(--orange-t);margin-top:auto}
 .sub-h{font-size:1.5rem;margin:54px 0 0}
 .vids{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
 @media(max-width:700px){.vids{grid-template-columns:1fr}}
@@ -486,6 +492,14 @@ footer li .icon{color:var(--orange);font-size:1.4rem}
     <span class="eyebrow">Alunos</span>
     <h2>Quem treina com o Alexandre</h2>
     <p class="lead">Treinos reais, em condomínios e academias, com acompanhamento do início ao fim.</p>
+    <div class="tgrid">
+      <figure class="tcard"><svg class="icon"><use href="#i-quote"/></svg>
+        <blockquote>“Obrigado por esses mais de dez anos. Você é um profissional excepcional. Sabe ajustar cada treino ao momento que eu estou vivendo, cobra na medida certa e sempre se atualiza. Minha disposição, minha saúde e até meu humor têm muito do seu trabalho. Mais do que tudo, ganhei um amigo.”</blockquote>
+        <cite>Aluno há mais de 10 anos</cite></figure>
+      <figure class="tcard"><svg class="icon"><use href="#i-quote"/></svg>
+        <blockquote>“Treinar com ele tem feito uma diferença enorme no meu dia a dia. Ele demonstra um domínio técnico excelente, varia bastante os treinos para não cair na rotina e adapta cada movimento às minhas limitações, no meu caso, dores no corpo, nas articulações e no nervo ciático. Em apenas 4 a 6 semanas de aulas e exercícios orientados, as dores diminuíram muito e o ganho de flexibilidade impactou diretamente o meu bem-estar. Além de tudo, é um profissional comprometido, alto-astral e muito humano.”</blockquote>
+        <cite>Aluno(a) do Alexandre</cite></figure>
+    </div>
     <div class="gallery g4">
       <button class="shot" type="button" data-zoom><img src="img/aluno-1.jpg" alt="Aluno treinando com elástico" style="object-position:50% 28%" loading="lazy"></button>
       <button class="shot" type="button" data-zoom><img src="img/aluno-2.jpg" alt="Aluna treinando puxada no aparelho" style="object-position:75% 35%" loading="lazy"></button>
